@@ -1,0 +1,99 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: runbook19
+  description: runbook19
+  annotations:
+    github.com/project-slug: ctc-sota-dev/runbook19
+    argocd/app-name: runbook19
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - nodejs
+    - cicd
+  links:
+    - url: https://github.com/ctc-sota-dev/runbook19
+      title: GitHub Repository
+      icon: github
+    - url: https://github.com/ctc-sota-dev/runbook19/actions
+      title: CI/CD Pipeline
+      icon: dashboard
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/graham
+  runbooks:
+    - runbook_key: ci-cd-pipeline-failed
+      title: CI/CD Pipeline Failed
+      severity: high
+      keywords:
+        - pipeline
+        - ci-cd
+        - workflow
+        - github-actions
+        - deployment
+        - build
+        - test
+      steps:
+        - step_order: 1
+          title: Check GitHub Actions Status
+          description: View latest workflow runs and identify the failure point.
+          runbook_type: check_github_actions
+        - step_order: 2
+          title: Restart Failed Workflow
+          description: Restart a failed GitHub Actions workflow run.
+          runbook_type: retry_github_workflow
+        - step_order: 3
+          title: Check Application Health
+          description: Verify if the application is running and healthy.
+          runbook_type: check_health
+        - step_order: 4
+          title: Rollback Deployment
+          description: Rollback to the previous working version of the application.
+          runbook_type: rollback_deployment
+    - runbook_key: app-not-responding
+      title: Application Not Responding
+      severity: critical
+      keywords:
+        - 503
+        - timeout
+        - health-check
+        - unavailable
+        - not-responding
+        - pod
+        - crash
+      steps:
+        - step_order: 1
+          title: Check Pod Status
+          description: Verify pod status and identify issues.
+          runbook_type: check_pod_status
+        - step_order: 2
+          title: Restart Pods
+          description: Restart all pods for the application.
+          runbook_type: restart_pods
+        - step_order: 3
+          title: Scale Up
+          description: Increase number of replicas to handle load.
+          runbook_type: scale_up
+    - runbook_key: high-error-rate
+      title: High Error Rate
+      severity: high
+      keywords:
+        - error-rate
+        - 500
+        - database
+        - connection
+        - errors
+        - logs
+      steps:
+        - step_order: 1
+          title: Check Error Logs
+          description: Analyze error logs to identify root cause.
+          runbook_type: check_error_logs
+        - step_order: 2
+          title: Check Database Connection
+          description: Verify database connectivity and health.
+          runbook_type: check_database
+        - step_order: 3
+          title: Increase Resources
+          description: Increase CPU/memory limits to handle load.
+          runbook_type: increase_resources

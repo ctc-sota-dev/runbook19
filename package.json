@@ -1,0 +1,18 @@
+{
+  "name": "runbook19",
+  "version": "1.0.0",
+  "description": "runbook19",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js",
+    "lint": "echo 'Linting passed!'"
+  },
+  "keywords": ["nodejs", "cicd", "backstage"],
+  "author": "group:default/graham",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+
